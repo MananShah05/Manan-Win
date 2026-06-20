@@ -1,0 +1,1200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-border: var(--color-border);
+  --color-muted: var(--color-muted);
+  --color-orange: var(--color-orange);
+}
+
+:root {
+  --bg: #f5f2ec;
+  --bg-warm: #ede9e1;
+  --bg-deep: #e8e3d9;
+  --fg: #1a1a18;
+  --fg-muted: #6b6860;
+  --fg-subtle: #a39e94;
+  --accent: #1b4332;
+  --accent-light: #2d6a4f;
+  --accent-glow: rgba(27, 67, 50, 0.15);
+  --secondary: #c45c26;
+  --secondary-soft: #d97b4a;
+  --taupe: #8a8478;
+  --glass-bg: rgba(245, 242, 236, 0.82);
+  --glass-border: rgba(26, 26, 24, 0.15);
+  --glass-hover: rgba(245, 242, 236, 0.90);
+  --grid-opacity: 0.025;
+  --selection-bg: rgba(27, 67, 50, 0.15);
+  --scrollbar-track: #f5f2ec;
+  --scrollbar-thumb: #d4cfc5;
+  --scrollbar-thumb-hover: #b5b0a4;
+  --dock-bg: rgba(245, 242, 236, 0.7);
+  --dock-border: rgba(26, 26, 24, 0.08);
+  --dock-item-bg: rgba(245, 242, 236, 0.9);
+  --dock-item-border: rgba(26, 26, 24, 0.06);
+  --dock-label-bg: rgba(245, 242, 236, 0.9);
+  --dock-label-border: rgba(26, 26, 24, 0.08);
+  --dock-label-text: #1a1a18;
+
+  /* Creative Mode Variables - Light Mode */
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-ink: #09090B;
+  --color-ink-muted: #52525B;
+  --color-accent: #C8CB00;
+  --color-accent-ink: #000000;
+  --color-border: #D4D4D8;
+  --color-muted: #E4E4E7;
+  --color-orange: #F97316;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --bg-warm: #111111;
+  --bg-deep: #1a1a1a;
+  --fg: #f5f2ec;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #71717a;
+  --accent: #4ba37b;
+  --accent-light: #62c295;
+  --accent-glow: rgba(75, 163, 123, 0.2);
+  --secondary: #f97316;
+  --secondary-soft: #fb923c;
+  --taupe: #8a8478;
+  --glass-bg: rgba(15, 15, 15, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(22, 22, 22, 0.90);
+  --grid-opacity: 0.03;
+  --selection-bg: rgba(75, 163, 123, 0.3);
+  --scrollbar-track: #0a0a0a;
+  --scrollbar-thumb: #27272a;
+  --scrollbar-thumb-hover: #3f3f46;
+  --dock-bg: rgba(17, 17, 17, 0.7);
+  --dock-border: rgba(255, 255, 255, 0.08);
+  --dock-item-bg: rgba(255, 255, 255, 0.05);
+  --dock-item-border: rgba(255, 255, 255, 0.08);
+  --dock-label-bg: rgba(17, 17, 17, 0.9);
+  --dock-label-border: rgba(255, 255, 255, 0.1);
+  --dock-label-text: #f5f2ec;
+
+  /* Creative Mode Variables - Dark Mode */
+  --color-bg: #09090B;
+  --color-surface: #18181B;
+  --color-ink: #FAFAFA;
+  --color-ink-muted: #A1A1AA;
+  --color-accent: #DFE104;
+  --color-accent-ink: #000000;
+  --color-border: #3F3F46;
+  --color-muted: #27272A;
+  --color-orange: #F97316;
+}
+
+/* Scoped variables for developer components in Creative Mode */
+.mode-creative {
+  --bg: var(--color-bg);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-ink-muted);
+  --fg-subtle: var(--color-ink-muted);
+  --accent: var(--color-accent);
+  --accent-light: var(--color-accent);
+  --accent-glow: rgba(223, 225, 4, 0.15);
+  --secondary: var(--color-orange);
+  --secondary-soft: var(--color-orange);
+  --selection-bg: rgba(223, 225, 4, 0.25);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: var(--color-border);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+  --dock-bg: rgba(9, 9, 11, 0.7);
+  --dock-border: var(--color-border);
+  --dock-item-bg: rgba(255, 255, 255, 0.05);
+  --dock-item-border: var(--color-border);
+  --dock-label-bg: var(--color-surface);
+  --dock-label-border: var(--color-border);
+  --dock-label-text: var(--color-ink);
+}
+
+/* Scoped variables for the Finance / Quant lens — Bloomberg-terminal palette.
+   Quant is inherently a dark, data-dense aesthetic, so it forces a near-black
+   warm background regardless of the light/dark theme toggle. */
+.mode-quant {
+  --bg: #0a0b08;
+  --bg-warm: #0e0f0b;
+  --bg-deep: #070806;
+  --fg: #f5f5f0;
+  --fg-muted: #b8b6a8;
+  --fg-subtle: #76746a;
+  --accent: #f59e0b;        /* amber gold */
+  --accent-light: #fbbf24;
+  --accent-glow: rgba(245, 158, 11, 0.18);
+  --secondary: #16a34a;     /* financial green */
+  --secondary-soft: #22c55e;
+  --selection-bg: rgba(245, 158, 11, 0.25);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(245, 158, 11, 0.14);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+  --scrollbar-track: #0a0b08;
+  --scrollbar-thumb: #2a2a22;
+  --scrollbar-thumb-hover: #44443a;
+  --dock-bg: rgba(10, 11, 8, 0.7);
+  --dock-border: rgba(245, 158, 11, 0.14);
+  --dock-item-bg: rgba(255, 255, 255, 0.04);
+  --dock-item-border: rgba(245, 158, 11, 0.12);
+  --dock-label-bg: #0e0f0b;
+  --dock-label-border: rgba(245, 158, 11, 0.14);
+  --dock-label-text: #f5f5f0;
+}
+
+/* ─── Quant view wrapper: independent dark/light theme ──────────────────────
+   Quant Redesign: burnished-amber / obsidian palette (DARK = default).
+   OKLCH-derived burnished amber adapted to the existing variable names.
+   Scoped to .quant-root so nothing leaks globally. */
+.quant-root {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.4s ease, color 0.4s ease;
+
+  /* obsidian surfaces */
+  --bg: #0b0a08;            /* warm near-black obsidian */
+  --bg-warm: #110f0b;
+  --bg-deep: #070605;
+  --fg: #f3efe7;
+  --fg-muted: #b4ad9d;
+  --fg-subtle: #746f62;
+  /* burnished amber accent (≤8–10% surface usage) */
+  --accent: #e0922f;        /* burnished amber */
+  --accent-light: #f0a847;
+  --accent-glow: rgba(224, 146, 47, 0.16);
+  /* data semantics: sage-green positive, coral negative */
+  --data-positive: #7fae6b; /* sage */
+  --data-negative: #d97559; /* coral */
+  --secondary: var(--data-positive);
+  --glass-bg: rgba(255, 255, 255, 0.025);
+  --glass-border: rgba(224, 146, 47, 0.14);
+  --glass-hover: rgba(255, 255, 255, 0.05);
+  /* island fade + bento tokens */
+  --qm-fade: 80px;
+  --qm-radius: 1rem;        /* rounded-2xl */
+}
+
+.mode-quant[data-quant-theme="light"],
+.quant-root[data-quant-theme="light"] {
+  --bg: #f5f5f2;
+  --bg-warm: #eeeeea;
+  --bg-deep: #e7e7e2;
+  --fg: #1a1a1a;
+  --fg-muted: #4a4a44;
+  --fg-subtle: #8a8a80;
+  --accent: #c97a0e;
+  --accent-light: #e08a14;
+  --accent-glow: rgba(201, 122, 14, 0.12);
+  --secondary: #15803d;
+  --secondary-soft: #16a34a;
+  --selection-bg: rgba(201, 122, 14, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(201, 122, 14, 0.22);
+  --glass-hover: rgba(255, 255, 255, 0.85);
+  --scrollbar-track: #f5f5f2;
+  --scrollbar-thumb: #d4cfc5;
+  --scrollbar-thumb-hover: #b5b0a4;
+  --dock-bg: rgba(245, 242, 236, 0.7);
+  --dock-border: rgba(201, 122, 14, 0.14);
+  --dock-item-bg: rgba(255, 255, 255, 0.5);
+  --dock-item-border: rgba(201, 122, 14, 0.1);
+  --dock-label-bg: #eeeeea;
+  --dock-label-border: rgba(201, 122, 14, 0.14);
+  --dock-label-text: #1a1a1a;
+}
+
+/* Quant Redesign — derived LIGHT variant (AA-contrast amber).
+   Declared after the shared rule so it overrides redesign tokens for
+   .quant-root only; the .mode-quant light terminal palette is untouched. */
+.quant-root[data-quant-theme="light"] {
+  --bg: #f6f3ec;
+  --bg-warm: #efeae0;
+  --bg-deep: #e6e0d4;
+  --fg: #1c1813;
+  --fg-muted: #565047;
+  --fg-subtle: #8a8276;
+  --accent: #b06f1d;        /* darker amber for AA contrast on light */
+  --accent-light: #c9831f;
+  --accent-glow: rgba(176, 111, 29, 0.12);
+  --data-positive: #4f7a3d;
+  --data-negative: #b3492f;
+  --secondary: var(--data-positive);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(176, 111, 29, 0.2);
+  --glass-hover: rgba(255, 255, 255, 0.85);
+}
+
+/* Terminal card: sharp-ish edges, amber hover. Glow in dark, border-only in light. */
+.quant-card {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.quant-card:hover {
+  border-color: var(--accent);
+}
+.quant-root:not([data-quant-theme="light"]) .quant-card:hover {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 26px var(--accent-glow);
+}
+
+/* Amber link hover: glow in dark, underline in light. */
+.quant-link {
+  color: var(--accent);
+  transition: opacity 0.2s ease;
+}
+.quant-root[data-quant-theme="light"] .quant-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quant-root:not([data-quant-theme="light"]) .quant-link:hover {
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* Ticker-tape strip */
+.quant-ticker-up { color: var(--secondary); }
+.quant-ticker-down { color: #ef4444; }
+
+/* ─── Quant Redesign helper classes (namespaced .qm-*) ──────────────────── */
+
+/* Section island: obsidian bg + top/bottom 80px gradient fades */
+.qm-section { position: relative; background: var(--bg); overflow: hidden; }
+.qm-section::before,
+.qm-section::after {
+  content: ""; position: absolute; left: 0; right: 0; height: var(--qm-fade);
+  pointer-events: none; z-index: 2;
+}
+.qm-section::before { top: 0;    background: linear-gradient(to bottom, var(--bg), transparent); }
+.qm-section::after  { bottom: 0; background: linear-gradient(to top,    var(--bg), transparent); }
+
+/* Card: rounded-2xl, amber hover border. Glow only in dark. */
+.qm-card {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  border-radius: var(--qm-radius);
+}
+.quant-root:not([data-quant-theme="light"]) .qm-card:hover {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 26px var(--accent-glow);
+}
+
+/* Data color utilities — applied ONLY to numeric values */
+.qm-pos { color: var(--data-positive); }
+.qm-neg { color: var(--data-negative); }
+
+/* Live dot pulse — paused under reduced motion */
+@keyframes qm-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.qm-live-dot { background: var(--data-positive); animation: qm-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .qm-live-dot { animation: none; }
+}
+
+/* Chromatic Aberration overlay effect */
+.chromatic-aberration-overlay {
+  background: transparent;
+  mix-blend-mode: screen;
+  z-index: 96;
+}
+.chromatic-aberration-overlay::before,
+.chromatic-aberration-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  mix-blend-mode: screen;
+}
+.chromatic-aberration-overlay::before {
+  box-shadow: 2px 0 0 rgba(255, 0, 0, 0.4), -2px 0 0 rgba(0, 255, 255, 0.4);
+  filter: blur(0.3px);
+  animation: chromatic-shift-red 0.3s steps(2) infinite;
+}
+.chromatic-aberration-overlay::after {
+  box-shadow: -1px 2px 0 rgba(0, 0, 255, 0.4), 1px -2px 0 rgba(255, 255, 0, 0.4);
+  filter: blur(0.2px);
+  animation: chromatic-shift-blue 0.4s steps(2) infinite;
+}
+
+@keyframes chromatic-shift-red {
+  0% { transform: translate(1px, 0px) scale(1.002); }
+  50% { transform: translate(-1px, 1px) scale(1.001); }
+  100% { transform: translate(1px, 0px) scale(1.002); }
+}
+@keyframes chromatic-shift-blue {
+  0% { transform: translate(-1px, -1px) scale(0.998); }
+  50% { transform: translate(1px, 0px) scale(0.999); }
+  100% { transform: translate(-1px, -1px) scale(0.998); }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  cursor: none;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.about-core-section {
+  background-color: var(--bg-warm);
+  position: relative;
+}
+
+.about-core-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%239b9489' fill-opacity='0.2'%3E%3Ccircle cx='8' cy='14' r='1'/%3E%3Ccircle cx='44' cy='22' r='1'/%3E%3Ccircle cx='86' cy='10' r='1'/%3E%3Ccircle cx='112' cy='38' r='1'/%3E%3Ccircle cx='22' cy='54' r='1'/%3E%3Ccircle cx='70' cy='62' r='1'/%3E%3Ccircle cx='98' cy='78' r='1'/%3E%3Ccircle cx='14' cy='92' r='1'/%3E%3Ccircle cx='56' cy='104' r='1'/%3E%3Ccircle cx='104' cy='108' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+.core-panel {
+  position: relative;
+  background: linear-gradient(140deg,
+      rgba(27, 67, 50, 0.05) 0%,
+      rgba(245, 242, 236, 0.78) 45%,
+      rgba(245, 242, 236, 0.86) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  border-color: rgba(26, 26, 24, 0.12);
+  box-shadow:
+    0 10px 30px rgba(26, 26, 24, 0.08),
+    0 2px 6px rgba(26, 26, 24, 0.05);
+}
+
+.dark .core-panel {
+  background: linear-gradient(140deg,
+      rgba(45, 106, 79, 0.12) 0%,
+      rgba(12, 12, 12, 0.72) 55%,
+      rgba(17, 17, 17, 0.82) 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.core-panel::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.25) 45%,
+      rgba(255, 255, 255, 0.1) 55%,
+      transparent 70%);
+  opacity: 0.35;
+  transform: translateX(-30%) rotate(12deg);
+  animation: core-reflection 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.core-panel-content {
+  position: relative;
+  z-index: 2;
+}
+
+.core-block {
+  transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+  background: rgba(245, 242, 236, 0.32);
+}
+
+.dark .core-block {
+  background: rgba(15, 15, 15, 0.5);
+}
+
+.core-block:hover {
+  transform: translateY(-4px);
+  border-color: rgba(27, 67, 50, 0.25);
+  box-shadow: 0 14px 24px rgba(27, 67, 50, 0.08);
+}
+
+@keyframes core-reflection {
+  0% {
+    transform: translateX(-40%) rotate(12deg);
+  }
+
+  50% {
+    transform: translateX(60%) rotate(12deg);
+  }
+
+  100% {
+    transform: translateX(-40%) rotate(12deg);
+  }
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--fg);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+
+  .font-sans {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .glass-light {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid var(--glass-border);
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+  }
+
+  /* Prevent pill/chip text from overflowing rounded containers */
+  .glass-light,
+  .core-panel,
+  .dock-panel,
+  .floating-metric-card {
+    /* allow children to shrink below their content width when needed */
+    min-width: 0;
+    /* allow long words to break and avoid bleeding out of rounded borders */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Ensure flex children can shrink to avoid overflowing parent */
+  .flex > * {
+    min-width: 0;
+  }
+
+  .glass-light-hover {
+    background: var(--glass-hover);
+    -webkit-backdrop-filter: blur(32px) saturate(1.6);
+    backdrop-filter: blur(32px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    transition: background-color 0.5s ease, border-color 0.5s ease;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(27, 67, 50, 0.04);
+  }
+
+  .glow-green-subtle {
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .keep-nowrap {
+    white-space: nowrap !important;
+  }
+}
+
+/* ─── Floating Dashboard Ecosystem ─────────────────────────────────────── */
+
+.floating-dashboard-container {
+  /* Ensure the container captures mouse events for the physics system */
+  pointer-events: auto;
+}
+
+.floating-window {
+  /* GPU-accelerated transforms only — no layout reflow */
+  pointer-events: auto;
+  cursor: default;
+  /* Prevent text selection during motion */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.floating-metric-card {
+  /* Glassmorphism card matching the dashboard aesthetic */
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow:
+    0 0 30px var(--accent-glow),
+    0 4px 16px -4px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  /* Minimum size for readability */
+  min-width: 120px;
+}
+
+.floating-metric-card:hover {
+  border-color: rgba(45, 106, 79, 0.25);
+  box-shadow:
+    0 0 40px var(--accent-glow),
+    0 0 80px rgba(27, 67, 50, 0.06),
+    0 8px 24px -4px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.floating-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(45, 106, 79, 0.08);
+  color: var(--accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.floating-metric-value {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.floating-metric-value--sm {
+  font-size: 13px;
+}
+
+.floating-metric-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--fg-subtle);
+  margin-top: 3px;
+}
+
+/* ─── Mobile degradation ────────────────────────────────────────────────── */
+
+@media (hover: none) and (pointer: coarse) {
+
+  /* On touch devices, disable the repulsion system — show static positions */
+  .floating-window {
+    /* Let idle orbit run but disable cursor-driven repulsion via CSS fallback */
+    animation: none !important;
+  }
+
+  .floating-metric-card {
+    /* Slightly more opaque on mobile for readability without hover */
+    background: var(--glass-hover);
+  }
+
+  .core-panel::after {
+    animation: none !important;
+    display: none !important;
+  }
+
+  .glass-light,
+  .glass-light-hover {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Small-screen pill wrapping: allow text to wrap inside rounded glass pills to avoid overflow */
+@media (max-width: 640px) {
+  .glass-light.whitespace-nowrap:not(.keep-nowrap),
+  .glass-light .whitespace-nowrap:not(.keep-nowrap),
+  .rounded-full.whitespace-nowrap:not(.keep-nowrap),
+  .rounded-full .whitespace-nowrap:not(.keep-nowrap) {
+    white-space: normal !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .floating-window {
+    transform: none !important;
+  }
+}
+
+/* Fix Tailwind Preflight vertical-align warning on block elements */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  vertical-align: unset;
+}
+
+/* ─── Skill Pills ────────────────────────────────────────────────────────── */
+.skill-pill {
+  background-color: rgba(26, 26, 24, 0.03);
+  border: 1px solid rgba(26, 26, 24, 0.08);
+  color: var(--fg-muted);
+  transition: all 0.3s ease;
+}
+
+.dark .skill-pill {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--fg-muted);
+}
+
+.skill-pill:hover {
+  border-color: var(--accent);
+  color: var(--fg) !important;
+  background-color: rgba(27, 67, 50, 0.05);
+}
+
+.dark .skill-pill:hover {
+  border-color: var(--accent-light);
+  color: var(--fg) !important;
+  background-color: rgba(45, 106, 79, 0.1);
+  box-shadow: 0 0 12px rgba(45, 106, 79, 0.25);
+}
+
+/* ─── Status Badge Mobile Expansion ──────────────────────────────────────── */
+.status-badge {
+  outline: none;
+}
+
+.status-expansion {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  vertical-align: bottom;
+  transition: max-width 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+.status-badge:hover .status-expansion,
+.status-badge:focus-within .status-expansion {
+  max-width: 280px;
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .status-expansion {
+    max-width: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Hide scrollbars for specific overflow elements */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WINDOWS 11 FLUENT DESIGN SYSTEM TOKENS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Motion curves */
+  --ease-entrance: cubic-bezier(0, 0, 0, 1);
+  --ease-point-point: cubic-bezier(0.55, 0.55, 0, 1);
+  --ease-exit: cubic-bezier(0, 0, 0, 1);
+  --ease-gentle-exit: cubic-bezier(1, 0, 1, 1);
+  --ease-fade: linear;
+
+  /* Durations */
+  --dur-83: 83ms;
+  --dur-167: 167ms;
+  --dur-250: 250ms;
+  --dur-333: 333ms;
+
+  /* Semantic motion aliases consumed by the .os-* helper classes */
+  --dur-fast: var(--dur-167);
+  --dur-base: var(--dur-250);
+  --dur-slow: var(--dur-333);
+  --dur-appear: 420ms;
+  --ease-os: cubic-bezier(0.55, 0.55, 0, 1);
+  --ease-decel: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Geometry */
+  --radius-overlay: 12px;
+  --radius-control: 4px;
+  --radius-bar: 4px;
+  --radius-none: 0px;
+
+  /* Typography spec */
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-small: "Segoe UI Variable Small", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", "Consolas", monospace;
+}
+
+/* ── LIGHT MODE TOKENS ── */
+.mode-os {
+  --color-base: #E4EEEC;
+  --color-layer-1: rgba(255, 255, 255, 0.6);
+  --color-layer-2: rgba(255, 255, 255, 0.45);
+  --color-layer-3: rgba(255, 255, 255, 0.8);
+  --color-acrylic: rgba(255, 255, 255, 0.45);
+  --color-mica: rgba(255, 255, 255, 0.6);
+  --color-text-primary: #0B2A27;
+  --color-text-secondary: rgba(11, 42, 39, 0.66);
+  --color-text-disabled: rgba(11, 42, 39, 0.42);
+  --color-stroke: rgba(11, 42, 39, 0.10);
+  --color-stroke-surface: rgba(11, 42, 39, 0.15);
+  --color-accent: #0B6E68;
+  --color-accent-hover: #095A55;
+
+  --aurora-1: #2DD4C4;
+  --aurora-2: #7DE0AE;
+  --aurora-3: #F5A524;
+  --accent-grad: linear-gradient(135deg, #0FB5AC, #2DD4C4);
+  --color-taskbar-bg: rgba(255, 255, 255, 0.45);
+  --color-window-bg: rgba(255, 255, 255, 0.65);
+
+  /* Accent-derived tokens consumed by .os-card / .os-badge / .os-tag / buttons.
+     Teal primary + warm amber secondary (complementary). */
+  --secondary: #C7791A;
+  --secondary-soft: #F5A524;
+  --os-second-rgb: 245, 165, 36;
+  --accent-glow: rgba(15, 181, 172, 0.24);
+  --os-pulse: rgba(15, 181, 172, 0.16);
+  --os-elevated: rgba(255, 255, 255, 0.55);
+  --os-border-active: rgba(15, 181, 172, 0.45);
+  --os-glass-shadow: 0 10px 34px rgba(8, 40, 37, 0.14), 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+
+  /* Mapping generic token names for compatibility */
+  --bg: var(--color-base);
+  --fg: var(--color-text-primary);
+  --fg-muted: var(--color-text-secondary);
+  --fg-subtle: var(--color-text-disabled);
+  --glass-bg: var(--color-mica);
+  --glass-border: var(--color-stroke);
+  --glass-hover: var(--color-layer-2);
+  --accent: var(--color-accent);
+  --accent-light: var(--color-accent-hover);
+
+  --scrollbar-track: rgba(11, 42, 39, 0.05);
+  --scrollbar-thumb: rgba(11, 42, 39, 0.22);
+  --scrollbar-thumb-hover: rgba(11, 42, 39, 0.40);
+  --scrollbar-thumb-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --scrollbar-thumb-hover-color: color-mix(in srgb, var(--color-accent) 80%, transparent);
+}
+
+/* ── DARK MODE TOKENS ── */
+.dark.mode-os {
+  --color-base: #07140F;
+  --color-layer-1: rgba(255, 255, 255, 0.06);
+  --color-layer-2: rgba(255, 255, 255, 0.04);
+  --color-layer-3: rgba(255, 255, 255, 0.12);
+  --color-acrylic: rgba(8, 26, 22, 0.55);
+  --color-mica: rgba(12, 32, 27, 0.72);
+  --color-text-primary: #EAFBF6;
+  --color-text-secondary: rgba(234, 251, 246, 0.62);
+  --color-text-disabled: rgba(234, 251, 246, 0.40);
+  --color-stroke: rgba(255, 255, 255, 0.14);
+  --color-stroke-surface: rgba(255, 255, 255, 0.22);
+  --color-accent: #2DD4C4;
+  --color-accent-hover: #57E3D6;
+
+  --aurora-1: #16B5AC;
+  --aurora-2: #3FD9C0;
+  --aurora-3: #F5A524;
+  --accent-grad: linear-gradient(135deg, #2DD4C4, #11A8A0);
+  --color-taskbar-bg: rgba(8, 26, 22, 0.55);
+  --color-window-bg: rgba(12, 32, 27, 0.72);
+
+  /* Accent-derived tokens consumed by .os-card / .os-badge / .os-tag / buttons. */
+  --secondary: #F5A524;
+  --secondary-soft: #FBBF24;
+  --os-second-rgb: 245, 165, 36;
+  --accent-glow: rgba(45, 212, 196, 0.30);
+  --os-pulse: rgba(45, 212, 196, 0.26);
+  --os-elevated: rgba(255, 255, 255, 0.06);
+  --os-border-active: rgba(45, 212, 196, 0.55);
+  --os-glass-shadow: 0 14px 44px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+
+  /* Mapping generic token names for compatibility */
+  --bg: var(--color-base);
+  --fg: var(--color-text-primary);
+  --fg-muted: var(--color-text-secondary);
+  --fg-subtle: var(--color-text-disabled);
+  --glass-bg: var(--color-mica);
+  --glass-border: var(--color-stroke);
+  --glass-hover: var(--color-layer-2);
+  --accent: var(--color-accent);
+  --accent-light: var(--color-accent-hover);
+
+  --scrollbar-track: rgba(0, 0, 0, 0.2);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.20);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.35);
+  --scrollbar-thumb-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --scrollbar-thumb-hover-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+
+/* ── Win12 root wrapper ── */
+.win12 {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+}
+.win12 h1, .win12 h2, .win12 h3, .win12 .os-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.win12 .os-mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Fluent Mica glass panel ── */
+.os-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--os-glass-shadow);
+}
+
+/* ── App-window / project card ── */
+.os-card {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform var(--dur-base) var(--ease-decel),
+    border-color var(--dur-base) var(--ease-decel),
+    box-shadow var(--dur-base) var(--ease-decel);
+}
+.os-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-os);
+}
+.os-card:hover {
+  transform: translateY(-4px) scale(1.005);
+  border-color: var(--os-border-active);
+  box-shadow: 0 0 24px var(--os-pulse), 0 16px 48px rgba(0, 0, 0, 0.22);
+}
+.os-card:hover::before { opacity: 1; }
+
+/* ── Skill badge ── */
+.os-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: var(--os-elevated);
+  border: 1px solid var(--glass-border);
+  color: var(--fg-muted);
+  cursor: default;
+  transition: all var(--dur-fast) var(--ease-spring);
+}
+.os-badge:hover {
+  background: var(--os-pulse);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.08);
+  box-shadow: 0 0 12px var(--os-pulse);
+}
+
+/* ── Tag pill (project tech) ── */
+.os-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(var(--os-second-rgb), 0.1);
+  border: 1px solid rgba(var(--os-second-rgb), 0.22);
+  color: var(--secondary);
+}
+
+/* ── Aurora drift animations ── */
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(100px, -60px) scale(1.15); }
+  66% { transform: translate(-50px, 30px) scale(0.9); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-80px, 50px) scale(0.9); }
+  66% { transform: translate(60px, -90px) scale(1.1); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(40px, 80px) scale(0.95); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.95; }
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.30;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+}
+.dark .aurora-blob {
+  opacity: 0.22;
+}
+
+/* ── Section entrance ── */
+@keyframes os-section-enter {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.os-reveal {
+  animation: os-section-enter var(--dur-appear) var(--ease-decel) both;
+}
+
+/* ── Glow pulse (active indicators / status) ── */
+@keyframes os-glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--os-pulse); }
+  50% { box-shadow: 0 0 20px var(--os-pulse), 0 0 40px var(--os-pulse); }
+}
+.os-glow-pulse { animation: os-glow-pulse var(--dur-slow) var(--ease-os) infinite; }
+
+/* ── Cursor blink ── */
+@keyframes os-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.os-cursor { animation: os-blink 1s steps(1) infinite; }
+
+/* ── Status dot pulse ── */
+@keyframes os-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+.os-dot { animation: os-dot 1.6s var(--ease-os) infinite; }
+
+/* ── Nav link (left-border reveal) ── */
+.os-nav-link {
+  position: relative;
+  padding: 0.25rem 0.1rem;
+  color: var(--fg-muted);
+  transition: color var(--dur-fast) var(--ease-os);
+}
+.os-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  height: 2px; width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-decel);
+}
+.os-nav-link:hover, .os-nav-link[data-active="true"] { color: var(--fg); }
+.os-nav-link:hover::after, .os-nav-link[data-active="true"]::after { transform: scaleX(1); }
+
+/* ── Focus ring for keyboard nav ── */
+.win12 a:focus-visible,
+.win12 button:focus-visible,
+.win12 input:focus-visible,
+.win12 textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--os-pulse), 0 0 0 1px var(--accent);
+  border-radius: 8px;
+}
+
+/* ── Primary / ghost buttons ── */
+.os-btn-primary {
+  background: var(--accent-grad);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+  transition: transform var(--dur-base) var(--ease-spring),
+    box-shadow var(--dur-base) var(--ease-os),
+    filter var(--dur-base) var(--ease-os);
+}
+.os-btn-primary:hover {
+  transform: translateY(-1px) scale(1.04);
+  filter: saturate(1.1) brightness(1.04);
+  box-shadow: 0 0 28px var(--accent-glow), 0 10px 28px rgba(0, 0, 0, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.3) inset;
+}
+.os-btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+.os-btn-ghost {
+  background: var(--glass-bg);
+  border: 1px solid var(--os-border-active);
+  color: var(--accent);
+  border-radius: 12px;
+  transition: transform var(--dur-base) var(--ease-spring),
+    background var(--dur-base) var(--ease-os);
+}
+.os-btn-ghost:hover { transform: scale(1.04); background: var(--glass-hover); }
+
+/* ── Form inputs ── */
+.os-input {
+  background: var(--os-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: var(--fg);
+  transition: border-color var(--dur-base) var(--ease-os),
+    box-shadow var(--dur-base) var(--ease-os);
+}
+.os-input::placeholder { color: var(--fg-subtle); }
+.os-input:focus {
+  outline: none;
+  border-color: var(--os-border-active);
+  box-shadow: 0 0 0 3px var(--os-pulse);
+}
+
+/* ── Timeline ── */
+.os-timeline-line { background: var(--glass-border); }
+.os-timeline-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 12px var(--accent-glow);
+}
+
+/* ── Reduced motion for the lens ── */
+@media (prefers-reduced-motion: reduce) {
+  .os-reveal,
+  .os-glow-pulse,
+  .os-cursor,
+  .os-dot,
+  .os-orb { animation: none !important; }
+}
+
+/* ── Mobile: lighten blur, raise opacity for readability ── */
+@media (max-width: 640px) {
+  .mode-os .os-glass,
+  .mode-os .os-card {
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+}
+
+/* ── Desktop OS specific classes ── */
+@media (min-width: 768px) {
+  body {
+    cursor: none !important;
+    overflow: hidden; /* Lock viewport scroll on desktop */
+  }
+  a, button, select, input, textarea, [role="button"], .window-drag-handle {
+    cursor: none !important;
+  }
+}
+
+.bg-grid-white {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom 4px thin scrollbar for windows */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color, color-mix(in srgb, var(--color-accent) 35%, transparent));
+  border-radius: 99px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover-color, color-mix(in srgb, var(--color-accent) 60%, transparent));
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── Night Light sepia filter ── */
+body.night-light-active {
+  filter: sepia(30%) saturate(90%) hue-rotate(-8deg);
+  transition: filter 0.6s ease;
+}
+
+/* ── Battery Saver active styling ── */
+.battery-saver-active .os-wallpaper-container {
+  opacity: 0.65;
+  filter: brightness(60%);
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.battery-saver-active .aurora-blob {
+  animation-play-state: paused !important;
+}
+
+
